@@ -1,0 +1,155 @@
+/* ===============================
+   STYLE DU COMPOSANT POSTO
+   =============================== */
+
+/* --- TITRES --- */
+h2 {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* --- CARTES OFFRES --- */
+.card {
+  transition: all 0.3s ease;
+  border-radius: 10px;
+  background-color: #ffffff;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+.card-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #0d6efd;
+}
+
+.card-text {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.badge {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* --- MODALE --- */
+.modal-content {
+  border-radius: 12px;
+  overflow: hidden;
+  animation: fadeInUp 0.3s ease;
+}
+
+.modal-header {
+  background: linear-gradient(90deg, #0d6efd, #4dabf7);
+  color: white;
+}
+
+.modal-title {
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.btn-close {
+  filter: invert(1);
+}
+
+/* --- FORMULAIRE --- */
+label {
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+input.form-control,
+textarea.form-control {
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input.form-control:focus,
+textarea.form-control:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.25);
+}
+
+/* --- TECHNOLOGIES --- */
+.input-group button {
+  border-top-right-radius: 6px !important;
+  border-bottom-right-radius: 6px !important;
+}
+
+.badge.bg-primary {
+  background-color: #0d6efd !important;
+  color: #fff;
+  padding: 0.5em 0.7em;
+  display: inline-flex;
+  align-items: center;
+}
+
+.badge.bg-primary i {
+  font-size: 0.9rem;
+  margin-left: 0.3rem;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+}
+
+.badge.bg-primary i:hover {
+  opacity: 1;
+}
+
+/* --- BOUTONS --- */
+button.btn {
+  border-radius: 6px;
+}
+
+button.btn-success {
+  background-color: #198754;
+  border-color: #198754;
+  transition: all 0.2s ease;
+}
+
+button.btn-success:hover {
+  background-color: #157347;
+}
+
+button.btn-outline-primary {
+  transition: all 0.2s ease;
+}
+
+button.btn-outline-primary:hover {
+  background-color: #0d6efd;
+  color: white;
+}
+
+/* --- ANIMATION MODALE --- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- FOND FLOU LORSQUE LA MODALE EST OUVERTE --- */
+.modal.fade.show {
+  backdrop-filter: blur(3px);
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+  .modal-dialog {
+    margin: 1rem;
+  }
+
+  .card-title {
+    font-size: 1.1rem;
+  }
+}

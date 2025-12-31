@@ -1,0 +1,68 @@
+/* --- Container principal --- */
+.container {
+  max-width: 600px;
+}
+
+/* --- Carte principale --- */
+.card {
+  border-radius: 10px;
+  border: none;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+/* --- En-tête de la carte --- */
+.card-header {
+  background: linear-gradient(90deg, #007bff, #00a2ff);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+/* --- Formulaire --- */
+form {
+  margin-top: 10px;
+}
+
+/* --- Champs de formulaire --- */
+.form-control {
+  border-radius: 6px;
+  box-shadow: none;
+  border: 1px solid #ced4da;
+  transition: all 0.2s ease-in-out;
+}
+
+.form-control:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.15);
+}
+
+/* --- Bouton --- */
+.btn {
+  border-radius: 6px;
+  font-weight: 500;
+  padding: 10px;
+  transition: all 0.3s ease;
+}
+
+.btn-success {
+  background-color: #28a745;
+  border: none;
+}
+
+.btn-success:hover {
+  background-color: #218838;
+}
+
+/* --- Message d'alerte --- */
+.alert {
+  border-radius: 6px;
+  font-weight: 500;
+  text-align: center;
+  margin-top: 15px;
+}
+
+/* --- Petits effets de transition --- */
+.card,
+.alert {
+  transition: all 0.3s ease-in-out;
+}

@@ -1,0 +1,95 @@
+/* 🎓 Mise en page principale */
+.container {
+  max-width: 850px;
+  margin-top: 50px;
+}
+
+/* 🪶 Carte principale */
+.card {
+  border-radius: 15px;
+  border: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  background-color: #ffffff;
+}
+
+/* 🧭 Titre */
+.card h3 {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* 🧾 Labels */
+.form-label {
+  font-weight: 500;
+  color: #333;
+}
+
+/* ✏️ Champs de formulaire */
+.form-control {
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 4px rgba(13, 110, 253, 0.4);
+}
+
+/* 🖼️ Image preview */
+.img-thumbnail {
+  border-radius: 10px;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.img-thumbnail:hover {
+  transform: scale(1.05);
+}
+
+/* ✅ Bouton */
+.btn-primary {
+  background-color: #0d6efd;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: #084298;
+  transform: translateY(-2px);
+}
+
+/* 🔔 Messages */
+.alert {
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.alert-success {
+  background-color: #d1e7dd;
+  color: #0f5132;
+}
+
+.alert-danger {
+  background-color: #f8d7da;
+  color: #842029;
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+  .container {
+    margin-top: 30px;
+    padding: 15px;
+  }
+
+  .card {
+    padding: 10px;
+  }
+
+  .btn-primary {
+    width: 100%;
+  }
+}

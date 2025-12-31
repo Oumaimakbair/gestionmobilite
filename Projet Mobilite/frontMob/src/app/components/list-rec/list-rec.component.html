@@ -1,0 +1,65 @@
+<div class="container mt-4">
+  <h2 class="text-center mb-4 text-primary fw-bold">📋 Liste des Réclamations</h2>
+
+  <div *ngIf="reclamations.length > 0; else noData" class="table-responsive shadow-sm rounded">
+    <table class="table table-hover align-middle">
+      <thead class="table-primary">
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">Sujet</th>
+          <th scope="col">Description</th>
+          <th scope="col">Statut</th>
+          <th scope="col">Date de création</th>
+          <th scope="col" class="text-center">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let rec of reclamations">
+          <td><strong>{{ rec.id }}</strong></td>
+          <td>{{ rec.sujet }}</td>
+          <td>{{ rec.description }}</td>
+          <td>
+            <span
+              class="badge"
+              [ngClass]="{
+                'bg-warning text-dark': rec.statut === 'EN_ATTENTE',
+                'bg-success': rec.statut === 'TRAITÉ'
+              }"
+            >
+              {{ rec.statut }}
+            </span>
+          </td>
+          <td>{{ rec.dateCreation | date: 'short' }}</td>
+          <td class="text-center">
+            <div class="d-flex justify-content-center gap-2">
+              <button
+                (click)="toggleStatut(rec)"
+                class="btn btn-outline-primary btn-sm"
+              >
+                <i class="bi" [ngClass]="{
+                    'bi-check-circle': rec.statut === 'EN_ATTENTE',
+                    'bi-arrow-counterclockwise': rec.statut === 'TRAITÉ'
+                  }"></i>
+                {{ rec.statut === 'EN_ATTENTE' ? 'Traiter' : 'Remettre en attente' }}
+              </button>
+
+              <button
+                (click)="deleteReclamation(rec.id)"
+                class="btn btn-outline-danger btn-sm"
+              >
+                <i class="bi bi-trash"></i> Supprimer
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #noData>
+    <div class="alert alert-info text-center mt-4" role="alert">
+      <i class="bi bi-info-circle"></i> Aucune réclamation trouvée.
+    </div>
+  </ng-template>
+</div>

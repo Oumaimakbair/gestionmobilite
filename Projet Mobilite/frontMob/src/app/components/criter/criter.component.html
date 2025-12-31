@@ -1,0 +1,55 @@
+<div class="container mt-4">
+  <h2>🧩 Gestion des critères de sélection</h2>
+
+  <form (ngSubmit)="ajouterCritere()" class="mt-3">
+    <div class="row">
+      <div class="col-md-4">
+        <input
+          type="text"
+          [(ngModel)]="nouveauCritere.nom"
+          name="nom"
+          class="form-control"
+          placeholder="Nom du critère"
+          required
+        />
+      </div>
+      <div class="col-md-3">
+        <input
+          type="number"
+          [(ngModel)]="nouveauCritere.points"
+          name="points"
+          class="form-control"
+          placeholder="Points obtenus"
+          required
+        />
+      </div>
+
+      <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Ajouter</button>
+      </div>
+    </div>
+  </form>
+
+  <table class="table table-striped mt-4" *ngIf="criteres.length > 0">
+    <thead>
+      <tr>
+        <th>Nom du critère</th>
+        <th>Points obtenus</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let crit of criteres">
+        <td>{{ crit.nom }}</td>
+        <td>{{ crit.points }}</td>
+        <td>
+          <button class="btn btn-danger btn-sm" (click)="supprimerCritere(crit.id!)">🗑 Supprimer</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="criteres.length === 0" class="mt-3 alert alert-info">
+    Aucun critère ajouté pour le moment.
+  </div>
+</div>

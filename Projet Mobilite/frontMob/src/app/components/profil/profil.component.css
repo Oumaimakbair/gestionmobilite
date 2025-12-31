@@ -1,0 +1,145 @@
+/* 🧱 Conteneur principal */
+.container {
+  max-width: 850px;
+  padding: 20px;
+}
+
+/* 💳 Carte profil */
+.profil-card {
+  overflow: hidden;
+  border: 1px solid #e0e6ed;
+  border-radius: 15px;
+  background: #ffffff;
+  transition: all 0.3s ease;
+}
+
+.profil-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* 👤 En-tête du profil */
+.card-header {
+  background: linear-gradient(135deg, #007bff, #4f9eff);
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+  position: relative;
+}
+
+.profil-img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 5px solid #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  margin-bottom: 15px;
+  background: #f8f9fa;
+}
+
+/* 🧾 Corps du profil */
+.card-body {
+  padding: 2rem;
+  background-color: #fafafa;
+}
+
+/* ✨ Titres de sections */
+.profil-section h5 {
+  color: #007bff;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+}
+
+.profil-section h5 i {
+  margin-right: 8px;
+  font-size: 1.3rem;
+}
+
+/* 📋 Liste d'infos */
+.list-group-item {
+  background-color: #fff;
+  border: 1px solid #e6e9ed;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  padding: 12px 16px;
+  font-size: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.2s ease;
+}
+
+.list-group-item:hover {
+  background-color: #f0f7ff;
+  border-color: #cce5ff;
+}
+
+/* 🧩 Texte à gauche et droite */
+.list-group-item strong {
+  color: #333;
+  min-width: 200px;
+}
+
+.list-group-item span {
+  color: #555;
+  text-align: right;
+}
+
+/* 🏷️ Badge rôle */
+.badge {
+  font-size: 1rem;
+  padding: 0.6em 1.2em;
+  border-radius: 30px;
+  background: #ffffff;
+  color: #007bff;
+  border: 1px solid #fff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+}
+
+/* 🧭 Pied de carte */
+.card-footer {
+  background-color: #f8f9fa;
+  border-top: 1px solid #e6e9ed;
+  padding: 15px;
+}
+
+.card-footer .btn {
+  border-radius: 25px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.card-footer .btn-outline-primary:hover {
+  background-color: #007bff;
+  color: #fff;
+}
+
+.card-footer .btn-danger:hover {
+  background-color: #dc3545;
+  border-color: #dc3545;
+  color: #fff;
+}
+
+/* 🌟 Responsive */
+@media (max-width: 768px) {
+  .list-group-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .list-group-item strong {
+    margin-bottom: 4px;
+  }
+
+  .profil-img {
+    width: 100px;
+    height: 100px;
+  }
+
+  .card-body {
+    padding: 1.5rem;
+  }
+}

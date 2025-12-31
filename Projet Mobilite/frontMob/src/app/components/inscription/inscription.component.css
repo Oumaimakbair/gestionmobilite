@@ -1,0 +1,43 @@
+/* Page centrée */
+.inscription-container {
+  height: 100vh;
+  background: linear-gradient(135deg, #0d6efd, #6ea8fe);
+  padding: 20px;
+}
+
+/* Carte du formulaire */
+.inscription-card {
+  width: 100%;
+  max-width: 850px;
+  border-radius: 18px;
+  background: #ffffff;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+/* Inputs */
+.form-control, .form-select {
+  border-radius: 10px !important;
+}
+
+.form-floating > label {
+  font-weight: 500;
+}
+
+/* Bouton */
+.btn-primary {
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

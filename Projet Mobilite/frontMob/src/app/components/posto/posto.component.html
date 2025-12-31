@@ -1,0 +1,126 @@
+<div class="container mt-5">
+  <h2 class="mb-4 text-center text-primary">
+    📋 Liste des offres disponibles
+  </h2>
+
+  <!-- === Liste des offres === -->
+  <div class="row g-4">
+    <div *ngFor="let offre of offres" class="col-md-6 col-lg-4">
+      <div class="card shadow-sm h-100 border-0">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title text-primary fw-bold mb-2">
+            <i class="bi bi-briefcase"></i> {{ offre.titre }}
+          </h5>
+          <p class="card-text text-muted">{{ offre.description }}</p>
+          <p class="small text-secondary">
+            <i class="bi bi-calendar-event"></i> Date limite :
+            <strong>{{ offre.dateLimite || 'Non définie' }}</strong>
+          </p>
+
+          <div *ngIf="offre.sousCriteres?.length > 0" class="mt-2">
+            <strong><i class="bi bi-award me-1"></i>Compétences :</strong>
+            <div class="mt-2">
+              <span *ngFor="let crit of offre.sousCriteres"
+                class="badge bg-primary-subtle text-primary border border-primary me-1 mb-1">
+                #{{ crit.nom }}
+              </span>
+            </div>
+          </div>
+
+          <div class="mt-auto text-end">
+            <button class="btn btn-success btn-sm mt-3"
+                    (click)="ouvrirFormulaire(offre)">
+              <i class="bi bi-send"></i> Postuler
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- === Formulaire de candidature === -->
+  <div *ngIf="showForm" class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title">
+            ✉️ Postuler pour : {{ selectedOffre?.titre }}
+          </h5>
+          <button type="button" class="btn-close" (click)="fermerFormulaire()"></button>
+        </div>
+
+        <div class="modal-body">
+          <form (ngSubmit)="envoyerCandidature()" #form="ngForm">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label>Nom</label>
+                <input type="text" class="form-control" [(ngModel)]="candidature.nom" name="nom" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label>Prénom</label>
+                <input type="text" class="form-control" [(ngModel)]="candidature.prenom" name="prenom" required>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label>Email</label>
+                <input type="email" class="form-control" [(ngModel)]="candidature.email" name="email" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label>Numéro</label>
+                <input type="text" class="form-control" [(ngModel)]="candidature.numero" name="numero" required>
+              </div>
+            </div>
+
+            <!-- === Technologies === -->
+            <div class="mb-3">
+              <label>Technologies maîtrisées</label>
+              <div class="input-group mb-2">
+                <input type="text" class="form-control" placeholder="Ex: Angular, Spring Boot..."
+                       [(ngModel)]="nouvelleTech" name="nouvelleTech">
+                <button type="button" class="btn btn-outline-primary" (click)="ajouterTechnologie()">+ Ajouter</button>
+              </div>
+
+              <div>
+                <span *ngFor="let tech of candidature.technologies" class="badge bg-primary me-1 mb-1">
+                  {{ tech }}
+                  <i class="bi bi-x-circle ms-1" role="button" (click)="supprimerTechnologie(tech)"></i>
+                </span>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label>Compétences techniques</label>
+              <textarea class="form-control" rows="2" [(ngModel)]="candidature.competences" name="competences"></textarea>
+            </div>
+
+            <div class="mb-3">
+              <label>Soft Skills</label>
+              <textarea class="form-control" rows="2" [(ngModel)]="candidature.softSkills" name="softSkills"></textarea>
+            </div>
+
+            <div class="mb-3">
+              <label>Expérience</label>
+              <textarea class="form-control" rows="2" [(ngModel)]="candidature.experience" name="experience"></textarea>
+            </div>
+
+            <!-- 🔥 Lettre de motivation -->
+            <div class="mb-3">
+              <label>Lettre de motivation</label>
+              <textarea class="form-control" rows="5" [(ngModel)]="candidature.lettreMotivation"
+                        name="lettreMotivation" placeholder="Rédigez votre lettre ici..."></textarea>
+            </div>
+
+            <div class="text-end">
+              <button type="button" class="btn btn-secondary me-2" (click)="fermerFormulaire()">Annuler</button>
+              <button type="submit" class="btn btn-success" [disabled]="!form.valid">
+                <i class="bi bi-send-check"></i> Envoyer la candidature
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

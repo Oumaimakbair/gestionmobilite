@@ -1,0 +1,22 @@
+.table {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.badge {
+  font-size: 0.9rem;
+  padding: 0.5em 0.7em;
+}
+
+.btn-group button {
+  margin: 2px;
+}
+
+.card {
+  border-radius: 12px;
+}
+
+.card-header {
+  font-weight: 600;
+  font-size: 1.2rem;
+}

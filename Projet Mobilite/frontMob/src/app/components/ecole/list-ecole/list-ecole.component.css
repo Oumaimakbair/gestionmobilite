@@ -1,0 +1,87 @@
+/* Cartes compactes */
+.card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+/* Titres et textes */
+.card-title {
+  font-weight: 500;
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.text-truncate-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* 2 lignes max */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 0.85rem;
+}
+
+.card-body p {
+  margin-bottom: 0.2rem;
+}
+
+/* Image réduite */
+.card-img-top {
+  height: 120px; /* plus petite image */
+  object-fit: cover;
+}
+
+/* Badges plus petits */
+.badge {
+  font-size: 0.7rem;
+  padding: 0.2rem 0.4rem;
+}
+
+/* Boutons compacts */
+.btn-outline-primary, .btn-outline-danger {
+  font-size: 0.75rem;
+  padding: 2px 6px;
+}
+
+/* Formulaire modification compact */
+.edit-modal {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 15px;
+  font-size: 0.9rem;
+}
+
+/* Hover sur boutons */
+.btn-outline-primary:hover {
+  background-color: #0d6efd;
+  color: white;
+}
+
+.btn-outline-danger:hover {
+  background-color: #dc3545;
+  color: white;
+}
+
+/* Liens site web */
+a {
+  text-decoration: none;
+  color: #0d6efd;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Marges globales réduites */
+.container {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.row.g-4 {
+  gap: 10px; /* réduit l'espacement entre cartes */
+}

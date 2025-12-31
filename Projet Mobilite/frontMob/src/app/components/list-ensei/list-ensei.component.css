@@ -1,0 +1,21 @@
+table {
+  font-size: 0.95rem;
+}
+
+h2 {
+  font-weight: bold;
+}
+
+.card {
+  max-width: 800px;
+  margin: 0 auto;
+  border-radius: 10px;
+}
+
+button {
+  transition: 0.2s ease-in-out;
+}
+
+button:hover {
+  transform: scale(1.05);
+}

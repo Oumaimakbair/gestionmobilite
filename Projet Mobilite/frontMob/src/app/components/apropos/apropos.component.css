@@ -1,0 +1,37 @@
+/* Header dégradé vert */
+.header-green {
+  background: linear-gradient(to right, #28a745, #71e173);
+  padding: 80px 20px;
+  border-radius: 12px;
+}
+
+/* Titres verts */
+.text-success {
+  color: #28a745 !important;
+}
+
+/* Cartes hover */
+.hover-card {
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.hover-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Boutons verts */
+.btn-success {
+  background-color: #28a745;
+  border-color: #28a745;
+}
+.btn-success:hover {
+  background-color: #1e7e34;
+  border-color: #1e7e34;
+}
+
+/* Responsive */
+@media (max-width: 767px) {
+  .header-green {
+    padding: 60px 20px;
+  }
+}

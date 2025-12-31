@@ -1,0 +1,29 @@
+<div class="container mt-5">
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h4 class="mb-0">Nouvelle Réclamation</h4>
+    </div>
+
+    <div class="card-body">
+      <form (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <label for="sujet" class="form-label">Sujet</label>
+          <input type="text" id="sujet" [(ngModel)]="sujet" name="sujet" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="description" class="form-label">Description</label>
+          <textarea id="description" [(ngModel)]="description" name="description" class="form-control" rows="4" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-success w-100">Enregistrer</button>
+      </form>
+
+      <div *ngIf="message" class="alert mt-3"
+           [class.alert-success]="message.includes('succès')"
+           [class.alert-danger]="message.includes('Erreur')">
+        {{ message }}
+      </div>
+    </div>
+  </div>
+</div>

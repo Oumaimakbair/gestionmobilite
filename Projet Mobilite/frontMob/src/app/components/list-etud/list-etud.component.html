@@ -1,0 +1,84 @@
+<div class="container mt-5">
+  <h2 class="text-center mb-4 text-primary fw-bold">📋 Liste des Étudiants</h2>
+
+  <!-- Liste -->
+  <div class="table-responsive shadow-sm rounded">
+    <table class="table table-hover align-middle text-center">
+      <thead class="table-primary">
+        <tr>
+          <th>ID</th>
+          <th>Nom</th>
+          <th>Prénom</th>
+          <th>Email</th>
+          <th>Filière</th>
+          <th>Niveau</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let e of etudiants">
+          <td>{{ e.id }}</td>
+          <td>{{ e.nom }}</td>
+          <td>{{ e.prenom }}</td>
+          <td>{{ e.email }}</td>
+          <td>{{ e.filiere }}</td>
+          <td>{{ e.niveau }}</td>
+          <td>
+            <button class="btn btn-outline-primary btn-sm me-2" (click)="editEtudiant(e)">
+              <i class="bi bi-pencil-square"></i> Modifier
+            </button>
+            <button class="btn btn-outline-danger btn-sm" (click)="deleteEtudiant(e.id)">
+              <i class="bi bi-trash"></i> Supprimer
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Formulaire de mise à jour -->
+  <div *ngIf="selectedEtudiant" class="card mt-5 shadow-sm">
+    <div class="card-header bg-primary text-white fw-semibold">
+      ✏️ Modifier l'Étudiant
+    </div>
+    <div class="card-body">
+      <form (ngSubmit)="updateEtudiant()">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Nom</label>
+            <input [(ngModel)]="selectedEtudiant.nom" name="nom" class="form-control" />
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Prénom</label>
+            <input [(ngModel)]="selectedEtudiant.prenom" name="prenom" class="form-control" />
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Email</label>
+            <input [(ngModel)]="selectedEtudiant.email" name="email" type="email" class="form-control" />
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Filière</label>
+            <input [(ngModel)]="selectedEtudiant.filiere" name="filiere" class="form-control" />
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Niveau</label>
+            <input [(ngModel)]="selectedEtudiant.niveau" name="niveau" class="form-control" />
+          </div>
+        </div>
+
+        <div class="mt-4 text-center">
+          <button type="submit" class="btn btn-success me-2">
+            💾 Enregistrer
+          </button>
+          <button type="button" class="btn btn-secondary" (click)="cancelEdit()">
+            ❌ Annuler
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

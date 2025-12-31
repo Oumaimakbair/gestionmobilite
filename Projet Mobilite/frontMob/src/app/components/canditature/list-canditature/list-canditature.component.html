@@ -1,0 +1,74 @@
+<div class="container mt-5">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-info text-white text-center">
+      <h3>📋 Liste des Candidatures</h3>
+    </div>
+
+    <div class="card-body p-4">
+      <table class="table table-hover align-middle">
+        <thead class="table-primary text-center">
+          <tr>
+            <th>#</th>
+            <th>Faculté</th>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Email</th> <!-- Ajout du champ Email -->
+            <th>Moyenne</th>
+            <th>Statut</th>
+            <th>Changer Statut</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let c of candidatures; let i = index" class="text-center">
+            <td>{{ i + 1 }}</td>
+            <td>{{ c.universiteOrigine }}</td>
+            <td>{{ c.nomEtudiant }}</td>
+            <td>{{ c.prenomEtudiant }}</td>
+            <td>{{ c.email }}</td> <!-- Affichage Email -->
+            <td>{{ c.moyenneGenerale }}</td>
+            <td>
+              <span
+                class="badge"
+                [ngClass]="{
+                  'bg-warning text-dark': c.statut === 'EN_ATTENTE',
+                  'bg-success': c.statut === 'ACCEPTEE',
+                  'bg-danger': c.statut === 'REFUSEE',
+                  'bg-info text-dark': c.statut === 'EN_ETUDE'
+                }"
+              >
+                {{ c.statut }}
+              </span>
+            </td>
+            <td>
+              <div class="btn-group" role="group">
+                <button class="btn btn-sm btn-success" (click)="changerStatut(c.id, 'ACCEPTEE')">
+                  ✅ Accepter
+                </button>
+                <button class="btn btn-sm btn-danger" (click)="changerStatut(c.id, 'REFUSEE')">
+                  ❌ Refuser
+                </button>
+                <button class="btn btn-sm btn-info text-white" (click)="changerStatut(c.id, 'EN_ETUDE')">
+                  🔍 Étude
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div *ngIf="!candidatures.length" class="text-center text-muted">
+        <p>Aucune candidature trouvée.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-3 text-center">
+    <div
+      *ngIf="message"
+      class="alert alert-success py-2"
+      role="alert"
+    >
+      {{ message }}
+    </div>
+  </div>
+</div>

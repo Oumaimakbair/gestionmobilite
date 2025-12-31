@@ -1,0 +1,94 @@
+<div class="container mt-5">
+  <h2 class="text-center text-primary mb-5">Liste des Écoles</h2>
+
+  <!-- Messages succès/erreur -->
+  <div *ngIf="successMessage" class="alert alert-success text-center">{{ successMessage }}</div>
+  <div *ngIf="errorMessage" class="alert alert-danger text-center">{{ errorMessage }}</div>
+
+  <!-- Grille des écoles -->
+  <div class="row g-4">
+    <div *ngFor="let ecole of ecoles" class="col-lg-4 col-md-6">
+      <div class="card shadow-sm border-0 rounded-4 overflow-hidden h-100">
+        <!-- Image et badge ville/pays -->
+        <div class="position-relative">
+          <img *ngIf="ecole.image" [src]="getImageUrl(ecole.id)"
+               class="card-img-top" alt="{{ ecole.nom }}"
+               style="height: 200px; object-fit: cover;">
+          <span class="badge bg-primary position-absolute top-0 start-0 m-2 px-3 py-1">
+            {{ ecole.ville }}, {{ ecole.pays }}
+          </span>
+        </div>
+
+        <!-- Contenu carte -->
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title text-truncate" title="{{ ecole.nom }}">{{ ecole.nom }}</h5>
+          <p class="card-text text-truncate-3" title="{{ ecole.description }}">
+            <strong>Description:</strong> {{ ecole.description || '—' }}
+          </p>
+          <p class="card-text text-truncate-3" title="{{ ecole.historique }}">
+            <strong>Historique:</strong> {{ ecole.historique || '—' }}
+          </p>
+          <p class="mb-1"><strong>Adresse:</strong> {{ ecole.adresse || '—' }}</p>
+          <p class="mb-1"><strong>Site Web:</strong>
+            <a *ngIf="ecole.siteWeb" href="{{ ecole.siteWeb }}" target="_blank">{{ ecole.siteWeb }}</a>
+            <span *ngIf="!ecole.siteWeb">—</span>
+          </p>
+          <p class="mb-1"><strong>Email:</strong> {{ ecole.emailContact || '—' }}</p>
+
+          <!-- Boutons -->
+          <div class="mt-auto d-flex justify-content-between">
+            <button class="btn btn-sm btn-outline-primary" (click)="editEcole(ecole)">
+              <i class="bi bi-pencil-fill"></i> Modifier
+            </button>
+            <button class="btn btn-sm btn-outline-danger" (click)="deleteEcole(ecole.id)">
+              <i class="bi bi-trash-fill"></i> Supprimer
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Formulaire de modification -->
+  <div *ngIf="selectedEcole" class="edit-modal mt-5 p-4 bg-light rounded-4 shadow-sm">
+    <h4 class="text-center text-secondary mb-4">Modifier l'École</h4>
+    <form (ngSubmit)="updateEcole()">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Nom</label>
+          <input class="form-control" [(ngModel)]="selectedEcole.nom" name="nom" required />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Ville</label>
+          <input class="form-control" [(ngModel)]="selectedEcole.ville" name="ville" />
+        </div>
+      </div>
+      <div class="row g-3 mt-3">
+        <div class="col-md-6">
+          <label class="form-label">Adresse</label>
+          <input class="form-control" [(ngModel)]="selectedEcole.adresse" name="adresse" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Email Contact</label>
+          <input class="form-control" type="email" [(ngModel)]="selectedEcole.emailContact" name="emailContact"/>
+        </div>
+      </div>
+      <div class="mb-3 mt-3">
+        <label class="form-label">Description</label>
+        <textarea class="form-control" [(ngModel)]="selectedEcole.description" name="description" rows="2"></textarea>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Historique</label>
+        <textarea class="form-control" [(ngModel)]="selectedEcole.historique" name="historique" rows="2"></textarea>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Site Web</label>
+        <input class="form-control" [(ngModel)]="selectedEcole.siteWeb" name="siteWeb" />
+      </div>
+      <div class="text-center mt-4">
+        <button type="submit" class="btn btn-success me-2">Enregistrer</button>
+        <button type="button" class="btn btn-secondary" (click)="cancelEdit()">Annuler</button>
+      </div>
+    </form>
+  </div>
+</div>

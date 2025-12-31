@@ -1,0 +1,107 @@
+
+<app-criter></app-criter>
+
+
+<div class="container mt-5">
+
+  <!-- === FORMULAIRE DE CREATION === -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <h2 class="card-title mb-4">📝 Créer une nouvelle offre</h2>
+
+      <form (ngSubmit)="ajouterOffre()">
+        <div class="mb-3">
+          <label class="form-label">Titre :</label>
+          <input [(ngModel)]="nouvelleOffre.titre" name="titre" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Description :</label>
+          <textarea [(ngModel)]="nouvelleOffre.description" name="description" class="form-control" rows="3"></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Date limite :</label>
+          <input type="date" [(ngModel)]="nouvelleOffre.dateLimite" name="dateLimite" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Choisissez les compétences :</label>
+          <div class="d-flex flex-wrap gap-2">
+            <div *ngFor="let critere of sousCriteresDisponibles" class="form-check">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                [value]="critere.id"
+                (change)="toggleCritere(critere, $event)"
+                id="critere{{critere.id}}"
+              />
+              <label class="form-check-label" [for]="'critere' + critere.id">
+                {{ critere.nom }}
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-success mt-3">Créer l'offre</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- === AFFICHAGE DES OFFRES EXISTANTES === -->
+
+
+
+
+<!-- === AFFICHAGE DES OFFRES EXISTANTES === -->
+<div class="mb-5">
+  <h3 class="mb-3">📋 Offres créées :</h3>
+
+  <div *ngIf="offres.length === 0" class="alert alert-info text-center">
+    Aucune offre créée pour le moment.
+  </div>
+
+  <div class="row g-4">
+    <div *ngFor="let offre of offres" class="col-md-6 col-lg-4">
+      <div class="card shadow-lg border-0 h-100">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title text-primary fw-bold mb-2">
+            <i class="bi bi-briefcase-fill me-2"></i>{{ offre.titre }}
+          </h5>
+
+          <p class="card-text text-muted mb-3">
+            {{ offre.description || 'Aucune description.' }}
+          </p>
+
+          <p class="text-secondary small mb-3">
+            <i class="bi bi-calendar-event me-1"></i>
+            <strong>Date limite :</strong> {{ offre.dateLimite || 'Non définie' }}
+          </p>
+
+          <div *ngIf="offre.sousCriteres?.length > 0" class="mb-3">
+            <strong><i class="bi bi-award me-1"></i>Compétences :</strong>
+            <div class="mt-2">
+              <span *ngFor="let crit of offre.sousCriteres"
+                class="badge bg-gradient bg-primary-subtle text-primary border border-primary me-1 mb-1">
+                #{{ crit.nom }}
+              </span>
+            </div>
+          </div>
+
+          <div class="mt-auto d-flex justify-content-end">
+            <button class="btn btn-outline-danger btn-sm"
+                    (click)="supprimerOffre(offre.id)">
+              <i class="bi bi-trash-fill"></i> Supprimer
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+</div>

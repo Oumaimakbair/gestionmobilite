@@ -1,0 +1,90 @@
+<div class="container mt-5" *ngIf="user">
+  <div class="card shadow-lg border-0 rounded-4 profil-card">
+    <div class="card-header bg-primary text-white text-center py-4 rounded-top">
+      <h3 class="fw-bold">{{ user.nom }} {{ user.prenom }}</h3>
+      <p class="mb-0">
+        <span class="badge bg-light text-primary fs-6">{{ role | titlecase }}</span>
+      </p>
+    </div>
+
+    <div class="card-body p-4">
+
+      <!-- === ÉTUDIANT === -->
+      <div *ngIf="role === 'ETUDIANT'" class="profil-section">
+        <h5 class="text-secondary mb-3">
+          <i class="bi bi-mortarboard-fill me-2"></i>Informations Étudiant
+        </h5>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item"><strong>Nom complet :</strong> {{ user.nom }} {{ user.prenom }}</li>
+          <li class="list-group-item"><strong>Email :</strong> {{ user.email }}</li>
+          <li class="list-group-item"><strong>Numéro étudiant :</strong> {{ user.numeroEtudiant }}</li>
+          <li class="list-group-item"><strong>Université :</strong> {{ user.universite }}</li>
+          <li class="list-group-item"><strong>Filière :</strong> {{ user.filiere }}</li>
+          <li class="list-group-item"><strong>Niveau :</strong> {{ user.niveau }}</li>
+          <li class="list-group-item"><strong>Localisation :</strong> {{ user.localisation }}</li>
+        </ul>
+      </div>
+
+      <!-- === ENSEIGNANT === -->
+      <div *ngIf="role === 'ENSEIGNANT'" class="profil-section">
+        <h5 class="text-secondary mb-3">
+          <i class="bi bi-person-workspace me-2"></i>Informations Enseignant
+        </h5>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item"><strong>Nom complet :</strong> {{ user.nom }} {{ user.prenom }}</li>
+          <li class="list-group-item"><strong>Email :</strong> {{ user.email }}</li>
+          <li class="list-group-item"><strong>Matricule :</strong> {{ user.matricule }}</li>
+          <li class="list-group-item"><strong>Grade :</strong> {{ user.grade }}</li>
+          <li class="list-group-item"><strong>Spécialité :</strong> {{ user.specialite }}</li>
+          <li class="list-group-item"><strong>Département :</strong> {{ user.departement }}</li>
+          <li class="list-group-item"><strong>Localisation :</strong> {{ user.localisation }}</li>
+        </ul>
+      </div>
+
+      <!-- === ADMIN UNIVERSITÉ === -->
+      <div *ngIf="role === 'ADMIN_UNI'" class="profil-section">
+        <h5 class="text-secondary mb-3">
+          <i class="bi bi-building-check me-2"></i>Informations Administrateur Université
+        </h5>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item"><strong>Nom complet :</strong> {{ user.nom }} {{ user.prenom }}</li>
+          <li class="list-group-item"><strong>Email :</strong> {{ user.email }}</li>
+          <li class="list-group-item"><strong>Université :</strong> {{ user.universite }}</li>
+          <li class="list-group-item"><strong>Fonction :</strong> {{ user.fonction }}</li>
+          <li class="list-group-item"><strong>Téléphone :</strong> {{ user.telephone }}</li>
+          <li class="list-group-item"><strong>Localisation :</strong> {{ user.localisation }}</li>
+        </ul>
+      </div>
+
+      <!-- === ADMIN CENTRAL === -->
+      <div *ngIf="role === 'ADMIN'" class="profil-section">
+        <h5 class="text-secondary mb-3">
+          <i class="bi bi-person-gear me-2"></i>Informations Administrateur Central
+        </h5>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item"><strong>Nom complet :</strong> {{ user.nom }} {{ user.prenom }}</li>
+          <li class="list-group-item"><strong>Email :</strong> {{ user.email }}</li>
+          <li class="list-group-item"><strong>Téléphone :</strong> {{ user.telephone }}</li>
+          <li class="list-group-item"><strong>Localisation :</strong> {{ user.localisation }}</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="card-footer bg-light text-center py-3 rounded-bottom">
+      <button class="btn btn-outline-primary me-2" routerLink="/home">
+        <i class="bi bi-house-door"></i> Accueil
+      </button>
+      <button class="btn btn-danger" (click)="logout()">
+        <i class="bi bi-box-arrow-right"></i> Déconnexion
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="text-center mt-5" *ngIf="!user">
+  <div class="alert alert-warning w-50 mx-auto shadow-sm">
+    <i class="bi bi-exclamation-triangle-fill"></i>
+    Aucun utilisateur connecté.
+  </div>
+</div>

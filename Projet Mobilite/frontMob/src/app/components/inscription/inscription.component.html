@@ -1,0 +1,117 @@
+
+
+<app-header></app-header>
+
+
+<div class="inscription-container d-flex justify-content-center align-items-center">
+  <div class="card inscription-card shadow-lg p-4">
+
+    <h2 class="text-center mb-4 fw-bold text-primary">Inscription</h2>
+
+    <form [formGroup]="inscriptionForm" (ngSubmit)="onSubmit()" class="row g-4">
+
+      <!-- Nom / Prénom -->
+      <div class="col-md-6">
+        <div class="form-floating">
+          <input type="text" id="nom" class="form-control" formControlName="nom" placeholder="Nom" required />
+          <label for="nom">Nom</label>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="form-floating">
+          <input type="text" id="prenom" class="form-control" formControlName="prenom" placeholder="Prénom" required />
+          <label for="prenom">Prénom</label>
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="col-md-6">
+        <div class="form-floating">
+          <input type="email" id="email" class="form-control" formControlName="email" placeholder="Email" required />
+          <label for="email">Email</label>
+        </div>
+      </div>
+
+      <!-- Mot de passe -->
+      <div class="col-md-6">
+        <div class="form-floating">
+          <input type="password" id="motDePasse" class="form-control" formControlName="motDePasse" placeholder="Mot de passe" required />
+          <label for="motDePasse">Mot de passe</label>
+        </div>
+      </div>
+
+      <!-- Localisation -->
+      <div class="col-md-6">
+        <div class="form-floating">
+          <input type="text" id="localisation" class="form-control" formControlName="localisation" placeholder="Localisation" />
+          <label for="localisation">Localisation</label>
+        </div>
+      </div>
+
+      <!-- Rôle -->
+      <div class="col-md-6">
+        <div class="form-floating">
+          <select id="role" class="form-select" formControlName="role">
+            <option value="ETUDIANT">Étudiant</option>
+            <option value="ENSEIGNANT">Enseignant</option>
+            <option value="ADMIN_UNI">Admin Université</option>
+            <option value="ADMIN">Admin</option>
+          </select>
+          <label for="role">Rôle</label>
+        </div>
+      </div>
+
+      <!-- Champs Étudiant -->
+      <ng-container *ngIf="role === 'ETUDIANT'">
+        <div class="col-md-6" *ngFor="let field of ['numeroEtudiant','filiere','niveau','universite']; let i = index">
+          <div class="form-floating">
+            <input type="text" class="form-control" [placeholder]="field" [formControlName]="field" />
+            <label>{{ field | titlecase }}</label>
+          </div>
+        </div>
+      </ng-container>
+
+      <!-- Champs Enseignant -->
+      <ng-container *ngIf="role === 'ENSEIGNANT'">
+        <div class="col-md-6" *ngFor="let field of ['matricule','grade','specialite','departement']">
+          <div class="form-floating">
+            <input type="text" class="form-control" [placeholder]="field" [formControlName]="field" />
+            <label>{{ field | titlecase }}</label>
+          </div>
+        </div>
+      </ng-container>
+
+      <!-- Champs Admin Université -->
+      <ng-container *ngIf="role === 'ADMIN_UNI'">
+        <div class="col-md-6" *ngFor="let field of ['fonction','universite','telephone']">
+          <div class="form-floating">
+            <input type="text" class="form-control" [placeholder]="field" [formControlName]="field" />
+            <label>{{ field | titlecase }}</label>
+          </div>
+        </div>
+      </ng-container>
+
+      <!-- Champs Admin -->
+      <ng-container *ngIf="role === 'ADMIN'">
+        <div class="col-md-6">
+          <div class="form-floating">
+            <input type="text" class="form-control" formControlName="telephone" placeholder="Téléphone" />
+            <label>Téléphone</label>
+          </div>
+        </div>
+      </ng-container>
+
+      <!-- Bouton -->
+      <div class="col-12 text-center">
+        <button type="submit" class="btn btn-primary w-50 py-2">S'inscrire</button>
+      </div>
+
+        <div class="col-12 text-center">
+        <button routerLink="/log"   type="submit" class="btn btn-primary w-50 py-2">Se connecter</button>
+      </div>
+
+    </form>
+
+  </div>
+</div>

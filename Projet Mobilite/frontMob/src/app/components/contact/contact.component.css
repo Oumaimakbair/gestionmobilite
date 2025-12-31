@@ -1,0 +1,54 @@
+/* Header */
+.contact-header {
+  background: linear-gradient(to right, #28a745, #71e173); /* dégradé vert */
+  color: white;
+}
+
+/* Cards */
+.info-card, .form-card {
+  border: none;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.info-card:hover, .form-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Titles */
+h3 {
+  font-weight: 600;
+  color: #28a745; /* titre vert */
+}
+
+/* Footer */
+.contact-footer {
+  background-color: #28a745;
+}
+
+/* Input focus */
+.form-control:focus {
+  border-color: #71e173;
+  box-shadow: 0 0 8px rgba(113,225,115,0.3);
+}
+
+/* Button */
+.btn-primary {
+  background-color: #28a745;
+  border-color: #28a745;
+}
+
+.btn-primary:hover {
+  background-color: #1e7e34;
+  border-color: #1e7e34;
+}
+
+/* Responsive padding */
+@media (max-width: 767px) {
+  .contact-header {
+    padding: 60px 20px;
+  }
+  .info-card, .form-card {
+    margin-bottom: 20px;
+  }
+}

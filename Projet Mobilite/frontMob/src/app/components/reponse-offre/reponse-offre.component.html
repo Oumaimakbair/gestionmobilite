@@ -1,0 +1,67 @@
+<!-- Tableau des candidatures -->
+<div class="container py-4">
+  <div class="text-center mb-4">
+    <h2 class="fw-bold text-primary">📄 Liste des Candidatures Reçues</h2>
+    <p class="text-muted">Découvrez toutes les candidatures envoyées par les candidats.</p>
+  </div>
+
+  <div class="card shadow-lg border-0">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-primary text-center">
+            <tr>
+              <th>#</th>
+              <th>Candidat</th>
+              <th>Email</th>
+              <th>Numéro</th>
+              <th>Offre postulée</th>
+              <th>Technologies</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let c of candidatures; let i = index">
+              <td class="text-center fw-bold">{{ i + 1 }}</td>
+              <td>{{ c.nom }} {{ c.prenom }}</td>
+              <td>{{ c.email }}</td>
+              <td>{{ c.numero }}</td>
+              <td>
+                <span class="badge bg-info text-dark">{{ c.nomOffre }}</span>
+              </td>
+              <td>
+                <span *ngFor="let t of c.technologies" class="badge bg-secondary me-1">
+                  {{ t }}
+                </span>
+              </td>
+              <td class="text-center">
+                <button class="btn btn-outline-primary btn-sm rounded-pill px-3"
+                        (click)="showModal(c)">Voir</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Angular pur -->
+<div class="modal-backdrop" *ngIf="modalVisible" (click)="closeModal()"></div>
+<div class="modal-container" *ngIf="modalVisible">
+  <div class="modal-content p-4">
+    <h5 class="fw-bold mb-3">Détails de la Candidature</h5>
+    <p><strong>Nom :</strong> {{ selectedCandidature?.nom }} {{ selectedCandidature?.prenom }}</p>
+    <p><strong>Email :</strong> {{ selectedCandidature?.email }}</p>
+    <p><strong>Numéro :</strong> {{ selectedCandidature?.numero }}</p>
+    <p><strong>Offre postulée :</strong> <span class="badge bg-info">{{ selectedCandidature?.nomOffre }}</span></p>
+    <p><strong>Technologies :</strong></p>
+    <span *ngFor="let t of selectedCandidature?.technologies" class="badge bg-secondary me-1">
+      {{ t }}
+    </span>
+    <div class="text-end mt-3">
+      <button class="btn btn-secondary" (click)="closeModal()">Fermer</button>
+    </div>
+  </div>
+</div>
